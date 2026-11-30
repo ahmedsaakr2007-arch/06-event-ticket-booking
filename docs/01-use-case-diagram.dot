@@ -1,0 +1,11 @@
+digraph usecase { rankdir=LR; bgcolor="white"; node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#54657a"];
+  fan [label="Fan", shape=box, style="rounded,filled", fillcolor="#DCEBFF"];
+  org [label="Organizer", shape=box, style="rounded,filled", fillcolor="#FFE3DC"];
+  door [label="Door scanner", shape=box, style="rounded,filled", fillcolor="#E6E6EE"];
+  node [shape=ellipse, style=filled, fillcolor="white", color="#026CDF"];
+  a1 [label="Search and filter events"]; a2 [label="Pick seats on the map"]; a3 [label="Pay inside the 8 minute hold"]; a4 [label="Tickets with QR, transfer, refund"]; a5 [label="Waitlist, saved events, reviews"];
+  node [color="#D1410C"];
+  b1 [label="Create and publish events"]; b2 [label="Ticket types, presales, promo codes"]; b3 [label="Sales reports and payouts"]; b4 [label="Orders and refunds, comps"]; b5 [label="Team and venues"];
+  c1 [label="Scan tickets at the door"];
+  fan -> a1; fan -> a2; fan -> a3; fan -> a4; fan -> a5; org -> b1; org -> b2; org -> b3; org -> b4; org -> b5; door -> c1; org -> c1;
+}

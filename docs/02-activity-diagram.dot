@@ -1,0 +1,5 @@
+digraph act { rankdir=TB; bgcolor="white"; node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#54657a"]; node [shape=box, style="rounded,filled", fillcolor="white", color="#026CDF"];
+  subgraph cluster_u { label="Fan"; style=filled; fillcolor="#EEF5FF"; a1 [label="Open an event"]; a2 [label="Choose seats or quantities"]; a3 [label="Enter details and pay"]; a4 [label="Show the QR at the door"]; }
+  subgraph cluster_s { label="System"; style=filled; fillcolor="#EAF8F1"; b1 [label="R5, R17: sale window and presale code"]; b2 [label="R1, R2: hold the seats for 8 minutes"]; b3 [label="R3, R4, R7, R8: limits, promo, fee"]; b4 [label="R12: ticket checks in once"]; }
+  a1 -> b1 -> a2 -> b2 -> a3 -> b3 -> a4 -> b4;
+}
