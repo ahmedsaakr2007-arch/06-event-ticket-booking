@@ -140,6 +140,7 @@
         h('button', {class: 'btn ghost', type: 'button', onclick: function () { window.print(); }}, K.icon('printer', 16), T('Print')),
         valid.length && o.refund_open ? h('button', {class: 'btn danger', type: 'button', onclick: function () { refundModal(o); }}, T('Request refund')) : null)));
       if (ev.state === 'cancelled') mount.appendChild(h('div', {class: 'timer low', style: {marginBottom: '14px'}}, K.icon('alert', 20), T('This event was cancelled. Every order was refunded in full.')));
+      mount.appendChild(GP.steps(3));
       var sum = h('div', null,
         row(T('Tickets'), GP.m(o.subtotal)), row(T('Service fees'), GP.m(o.fees)), o.discount ? row(T('Promo') + (o.promo_code ? ' ' + o.promo_code : ''), '-' + GP.m(o.discount)) : null,
         h('div', {class: 'sumrow big'}, h('span', null, T('Total paid')), h('span', null, GP.m(o.total))),

@@ -1,4 +1,30 @@
+# Gatepass - Event Ticket Booking
 
+Python desktop app for selling tickets to events: browse the events on sale, choose a ticket tier or pick seats on the map, hold the tickets for eight minutes while you pay at the demo checkout, and run the sales side from the organiser console. Python 3.10+ and the standard library only, with pywebview optional for the app window and SQLite for the data.
+
+Demo data is created on first run. Every event, name and order in it is made up.
+
+## Screens
+
+![Event list](screenshots/event-list.png)
+
+The event list: every event on sale, with the sold-out and "selling fast" cards.
+
+![Ticket selection](screenshots/ticket-selection.png)
+
+Ticket selection: ticket tiers on the left, the seat map for reserved events, and the running total on the right. Step 1 of 3.
+
+![Checkout](screenshots/checkout.png)
+
+Details and payment, step 2 of 3: who the tickets are for, the payment method and the running total. The demo checkout asks for no card details.
+
+![Confirmation](screenshots/confirmation.png)
+
+The confirmation screen after checkout: the order code, the tickets and the total paid. Step 3 of 3.
+
+![Event list at 390 wide](screenshots/event-list-390.png)
+
+The same event list at 390 wide: the filters stack into one column and the nav scrolls sideways.
 
 ---
 

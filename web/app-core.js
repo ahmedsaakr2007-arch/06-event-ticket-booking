@@ -42,6 +42,15 @@
   GP.catHue = {Music: 330, Sports: 150, Comedy: 40, Theatre: 275, Festival: 20, Conference: 210, Workshop: 175, Family: 95};
   GP.grad = function (hue) { return 'linear-gradient(135deg, hsl(' + hue + ' 72% 36%), hsl(' + ((hue + 48) % 360) + ' 70% 20%))'; };
   GP.title = function (t, sub, right) { return h('div', {class: 'page-title'}, h('div', null, h('h2', null, t), sub ? h('p', null, sub) : null), right || null); };
+  /* the three booking steps, shared by the event page (1), the checkout (2) and the order page (3) */
+  GP.steps = function (active) {
+    var box = h('div', {class: 'steps'});
+    [['Tickets', 1], ['Details and payment', 2], ['Confirmation', 3]].forEach(function (s) {
+      var cls = s[1] < active ? 'done' : s[1] === active ? 'on' : '';
+      box.appendChild(h('span', cls ? {class: cls} : null, s[1] + '. ' + GP.T(s[0])));
+    });
+    return box;
+  };
 
   GP.stateInfo = function (st) {
     var T = GP.T;

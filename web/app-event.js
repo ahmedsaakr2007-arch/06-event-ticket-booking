@@ -22,6 +22,7 @@
       h('h1', null, ev.title), h('p', null, ev.subtitle),
       h('div', {class: 'meta'}, h('span', null, K.icon('calendar', 16), GP.dateLong(ev.starts_at)), h('span', null, K.icon('clock', 16), GP.time(ev.starts_at)), h('span', null, K.icon('pin', 16), ev.venue + ', ' + ev.city))));
     mount.appendChild(h('div', {class: 'row no-print', style: {marginBottom: '10px'}}, h('a', {href: '#/browse'}, '\u2039 ' + T('All events'))));
+    mount.appendChild(GP.steps(1));
     mount.appendChild(hero);
 
     /* ---- left column */

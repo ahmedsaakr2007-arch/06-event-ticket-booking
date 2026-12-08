@@ -73,7 +73,7 @@ h1, h2, h3 { font-family: var(--head-font); font-weight: 800; letter-spacing: -.
 .cats a:hover { color: var(--accent); } .cats a.on { border-bottom-color: var(--accent); color: var(--accent); }
 .fmain { max-width: 1280px; margin: 0 auto; padding: 22px 18px 60px; }
 .foot { background: var(--bar); color: #B7C2CC; padding: 22px 18px; text-align: center; font-size: 13px; }
-@media (max-width: 860px) { .ftop-in { flex-wrap: wrap; } .fsearch { order: 5; flex-basis: 100%; max-width: none; } .ftop nav { overflow-x: auto; max-width: 100%; } }
+@media (max-width: 860px) { .ftop-in { flex-wrap: wrap; } .fsearch { order: 5; flex-basis: 100%; max-width: none; } .ftop nav { order: 6; flex-basis: 100%; flex-wrap: wrap; justify-content: flex-start; overflow: visible; max-width: 100%; row-gap: 2px; } .cats-in { flex-wrap: wrap; overflow: visible; } }
 
 /* ------------------------------------------------ hero and rails */
 .hero { position: relative; border-radius: 14px; overflow: hidden; min-height: 330px; color: #FFFFFF; display: flex; align-items: flex-end; margin-bottom: 26px; box-shadow: var(--shadow); }
