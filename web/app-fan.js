@@ -16,7 +16,12 @@
       })));
       [[T('Trending this week'), d.trending], [T('This weekend'), d.weekend], [d.city ? T('Near') + ' ' + d.city : T('Near you'), d.near], [T('Picked for you'), d.for_you], [T('Just added'), d.new], [T('Free events'), d.free]]
         .forEach(function (r) { var s = GP.rail(r[0], r[1], function () { GP.go('browse'); }); if (s) mount.appendChild(s); });
-    }).catch(K.fail);
+    }).catch(function (e) {
+      /* A failed load must not leave the loading placeholders on screen forever. */
+      K.clear(mount);
+      mount.appendChild(GP.empty('alert', T('Could not load the events'), (e && e.message) || T('The demo server did not answer.'),
+        h('button', {class: 'btn primary', type: 'button', onclick: function () { GP.cache = {}; K.refresh(); }}, T('Try again'))));
+    });
   };
 
   function hero(list) {
@@ -108,6 +113,14 @@
       h('button', {class: 'btn primary', onclick: function () { GP.post('transfer', {ticket: t.code, name: name.value, email: mail.value}).then(function () { m.close(); GP.done(T('Ticket transferred')); }).catch(K.fail); }}, T('Transfer'))]);
   }
   P.tickets = function (mount) {
+    if (!localStorage.getItem('gp_cid')) {
+      /* Browsing as a guest: show nothing that belongs to someone else. */
+      mount.appendChild(GP.title(T('My tickets'), T('You are browsing as a guest.')));
+      mount.appendChild(GP.empty('ticket', T('No profile picked'),
+        T('This demo has no sign-in. Pick one of the demo profiles to see the tickets that profile holds.'),
+        h('button', {class: 'btn primary', type: 'button', onclick: GP.switchProfile}, T('Choose a demo profile'))));
+      return;
+    }
     K.loading(mount);
     GP.get('my', {}).then(function (d) {
       K.clear(mount);
