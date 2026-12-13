@@ -19,6 +19,28 @@
   GP.mode = 'fan';
   GP.cid = function () { var v = parseInt(localStorage.getItem('gp_cid') || '0', 10); return isNaN(v) ? 0 : v; };
   GP.org = function () { return parseInt(localStorage.getItem('gp_org') || '1', 10) || 1; };
+  /* Everything the visitor made lives in this browser. The demo server keeps a
+     database per instance, so a request can land on an instance that never saw
+     what they just did: the browser is what survives that. */
+  GP.store = {
+    get: function (k, d) { try { var v = localStorage.getItem('gp_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('gp_' + k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem('gp_' + k); } catch (e) {} }
+  };
+  GP.cardOf = function (ev) {
+    return {id: ev.id, title: ev.title, subtitle: ev.subtitle, category: ev.category, starts_at: ev.starts_at, venue: ev.venue, city: ev.city,
+      hue: ev.hue, from_price: ev.from_price, state: ev.state, left: ev.left, total: ev.total, rating: ev.rating, free: ev.free};
+  };
+  GP.savedList = function () { return GP.store.get('saved', []) || []; };
+  GP.isSaved = function (id) { return GP.savedList().some(function (c) { return c.id === Number(id); }); };
+  /* returns true when the event ended up saved */
+  GP.toggleSaved = function (ev) {
+    var a = GP.savedList(), n = Number(ev.id), i = -1;
+    a.forEach(function (c, k) { if (c.id === n) i = k; });
+    if (i >= 0) a.splice(i, 1); else a.push(GP.cardOf(ev));
+    GP.store.set('saved', a);
+    return i < 0;
+  };
   function qs(o) { return Object.keys(o).filter(function (k) { return o[k] !== '' && o[k] !== null && o[k] !== undefined && o[k] !== false; }).map(function (k) { return k + '=' + encodeURIComponent(o[k] === true ? 1 : o[k]); }).join('&'); }
   GP.get = function (path, params) { var p = Object.assign({cid: GP.cid(), org: GP.org()}, params || {}); return K.api(path + '?' + qs(p)); };
   GP.post = function (path, body) { return K.api(path + '?' + qs({cid: GP.cid(), org: GP.org()}), body || {}); };
@@ -64,8 +86,16 @@
     opts = opts || {};
     var el = h('div', {class: 'poster', style: {background: GP.grad(c.hue)}}, h('i', {class: 'rings'}), h('span', {class: 'cat'}, c.category), opts.noTitle ? null : h('b', null, c.title));
     if (opts.heart) {
-      var hb = h('button', {class: 'heart' + (c.fav ? ' on' : ''), type: 'button', 'aria-label': 'Save', onclick: function (e) {
-        e.stopPropagation(); GP.post('favorite', {event_id: c.id}).then(function (r) { c.fav = r.fav; hb.classList.toggle('on', r.fav); K.toast(r.fav ? GP.T('Saved to your list') : GP.T('Removed from your list')); }).catch(K.fail); }}, K.icon('heart', 16));
+      var hb = h('button', {class: 'heart' + (c.fav || GP.isSaved(c.id) ? ' on' : ''), type: 'button', 'aria-label': 'Save', onclick: function (e) {
+        e.stopPropagation();
+        /* The saved list is the visitor's, kept in this browser, so it works
+           before a demo profile is picked and survives a reload. A picked
+           profile's server copy is kept in step, best effort. */
+        var on = GP.toggleSaved(c);
+        c.fav = on; hb.classList.toggle('on', on);
+        K.toast(on ? GP.T('Saved to your list') : GP.T('Removed from your list'));
+        if (GP.cid()) GP.post('favorite', {event_id: c.id}).catch(function () {});
+      }}, K.icon('heart', 16));
       el.appendChild(hb);
     }
     return el;
