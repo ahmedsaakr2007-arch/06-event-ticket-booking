@@ -55,7 +55,7 @@
 
     function drawSummary(q, err) {
       K.clear(sumBox);
-      sumBox.appendChild(row(info.items.length + ' ' + T('items') + ' (' + q.tickets + ' ' + T('tickets') + ')', GP.m(q.subtotal)));
+      sumBox.appendChild(row((info.items.length === 1 ? T('1 item') : info.items.length + ' ' + T('items')) + ' (' + (q.tickets === 1 ? T('1 ticket') : q.tickets + ' ' + T('tickets')) + ')', GP.m(q.subtotal)));
       sumBox.appendChild(row(T('Service fees'), GP.m(q.fees)));
       if (q.discount) sumBox.appendChild(row(T('Promo') + ' ' + q.promo, '-' + GP.m(q.discount)));
       sumBox.appendChild(row(T('Total'), GP.m(q.total), 'big'));
