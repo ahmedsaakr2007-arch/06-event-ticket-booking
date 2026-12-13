@@ -93,10 +93,14 @@
     }
     function reserve() {
       var items = ev.types.filter(function (t) { return qty[t.id]; }).map(function (t) { return {type_id: t.id, qty: qty[t.id]}; });
+      var who = (document.getElementById('who-name') || {}).textContent || '';
       var shown = {
         event: {id: ev.id, title: ev.title, starts_at: ev.starts_at, venue: ev.venue},
-        seats: Object.keys(seats).map(function (k) { return seats[k]; }),
-        types: ev.types.filter(function (t) { return qty[t.id]; }).map(function (t) { return {name: t.name, qty: qty[t.id], price: t.price}; })
+        /* The fee and the profile travel with the basket, so the basket page can
+           show the same money the event page quoted instead of a different story. */
+        profile: who.trim(),
+        seats: Object.keys(seats).map(function (k) { var st = seats[k]; return {label: st.label, price: st.price, fee: feeFor(st.price)}; }),
+        types: ev.types.filter(function (t) { return qty[t.id]; }).map(function (t) { return {name: t.name, qty: qty[t.id], price: t.price, fee: t.fee || 0}; })
       };
       GP.post('hold', {event_id: ev.id, items: items, seat_ids: Object.keys(seats).map(Number), presale_code: presale.value}).then(function (r) {
         shown.token = r.token;
