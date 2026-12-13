@@ -15,6 +15,18 @@
 
   function build(mount, ev) {
     var qty = {}, seats = {}, presale = K.input({placeholder: 'Presale code'}), panelBody = h('div'), seatArea = h('div'), mapSelected = null;
+    /* A visitor who comes back from the basket arrives with one already stored.
+       The panel starts from that same record the basket page reads, so the seats,
+       the money and the button below agree with what they picked instead of
+       showing an empty event. */
+    var heldBasket = GP.store.get('basket', null);
+    if (heldBasket && heldBasket.event && String(heldBasket.event.id) === String(ev.id)) {
+      (heldBasket.seats || []).forEach(function (s, i) { seats[s.id ? s.id : 'saved-' + i] = {label: s.label, price: s.price}; });
+      (heldBasket.types || []).forEach(function (t) {
+        var hit = ev.types.filter(function (x) { return (t.id && x.id === t.id) || x.name === t.name; })[0];
+        if (hit && t.qty) qty[hit.id] = t.qty;
+      });
+    }
     var st = GP.stateInfo(ev.state);
     var hero = h('section', {class: 'ehero', style: {background: GP.grad(ev.hue)}}, h('div', {class: 'shade'}), h('div', {class: 'txt'},
       h('div', {class: 'row'}, h('span', {class: 'pill', style: {background: '#FFFFFF', color: '#1F262D'}}, ev.category), ev.state !== 'on_sale' ? h('span', {class: 'pill ' + st[1]}, st[0]) : null,
@@ -99,8 +111,8 @@
         /* The fee and the profile travel with the basket, so the basket page can
            show the same money the event page quoted instead of a different story. */
         profile: who.trim(),
-        seats: Object.keys(seats).map(function (k) { var st = seats[k]; return {label: st.label, price: st.price, fee: feeFor(st.price)}; }),
-        types: ev.types.filter(function (t) { return qty[t.id]; }).map(function (t) { return {name: t.name, qty: qty[t.id], price: t.price, fee: t.fee || 0}; })
+        seats: Object.keys(seats).map(function (k) { var st = seats[k]; return {id: isFinite(+k) ? +k : null, label: st.label, price: st.price, fee: feeFor(st.price)}; }),
+        types: ev.types.filter(function (t) { return qty[t.id]; }).map(function (t) { return {id: t.id, name: t.name, qty: qty[t.id], price: t.price, fee: t.fee || 0}; })
       };
       GP.post('hold', {event_id: ev.id, items: items, seat_ids: Object.keys(seats).map(Number), presale_code: presale.value}).then(function (r) {
         shown.token = r.token;
