@@ -178,10 +178,7 @@
     var who = h('button', {class: 'who', type: 'button', title: 'Switch profile', onclick: GP.switchProfile}, K.avatar('?', 28), h('span', {id: 'who-name'}, ''));
     /* The basket lives in this browser, so the only way back to it is a link the
        visitor can see: without this the page is reachable once and then lost. */
-    var held = GP.store.get('basket', null);
-    var count = held ? (held.seats || []).length + (held.types || []).reduce(function (a, t) { return a + (t.qty || 0); }, 0) : 0;
-    var nav = h('nav', {id: 'fnav'},
-      held && held.token ? h('a', {href: '#/checkout/' + held.token, 'data-p': 'checkout', class: 'gbasket-nav'}, GP.T('Basket') + (count ? ' (' + count + ')' : '')) : null,
+    var nav = h('nav', {id: 'fnav'}, h('span', {id: 'basket-slot', style: {display: 'contents'}}),
       FAN_NAV.map(function (n) { return h('a', {href: '#/' + n[0], 'data-p': n[0]}, n[1]); }),
       h('a', {href: '#/gate', onclick: function () { localStorage.removeItem('gp_mode'); }}, 'Switch'));
     root.appendChild(h('header', {class: 'ftop no-print'}, h('div', {class: 'ftop-in'},
@@ -191,7 +188,20 @@
       [['', 'All events']].concat(GP.CATS.map(function (c) { return [c, c]; })).map(function (c) { return h('a', {href: c[0] ? '#/browse/~/' + c[0] : '#/browse', 'data-c': c[0]}, c[1]); }))));
     root.appendChild(h('main', {class: 'fmain', id: 'content'}));
     root.appendChild(h('footer', {class: 'foot no-print'}, 'Gatepass demo. This is where you choose seats: no ticket is held, sold or refundable here. The real system would hold your seats while you pay.'));
+    GP.paintBasketNav();
     GP.loadWho();
+  };
+  /* The basket link is painted from the stored basket on every route, not once
+     when the shell is built: the shell outlives a page transition, so a link
+     drawn at build time went stale the moment the visitor picked a basket, and
+     the way back to it vanished exactly where it was needed. */
+  GP.paintBasketNav = function () {
+    var slot = document.getElementById('basket-slot');
+    if (!slot) return;
+    K.clear(slot);
+    var held = GP.store.get('basket', null);
+    var count = held ? (held.seats || []).length + (held.types || []).reduce(function (a, t) { return a + (t.qty || 0); }, 0) : 0;
+    if (held && held.token) slot.appendChild(h('a', {href: '#/checkout/' + held.token, 'data-p': 'checkout', class: 'gbasket-nav'}, GP.T('Basket') + (count ? ' (' + count + ')' : '')));
   };
   GP.loadWho = function () {
     /* No profile is picked until the visitor picks one. A fresh visitor is a
