@@ -25,21 +25,27 @@
   };
 
   function buildFromStored(mount, s, token) {
-    var lines = s.seats.map(function (x) { return {label: x.label, qty: 1, price: x.price}; })
-      .concat((s.types || []).map(function (t) { return {label: t.qty + ' \u00D7 ' + t.name, qty: t.qty, price: t.price}; }));
+    var lines = (s.seats || []).map(function (x) { return {label: x.label, qty: 1, price: x.price, fee: x.fee || 0}; })
+      .concat((s.types || []).map(function (t) { return {label: t.qty + ' \u00D7 ' + t.name, qty: t.qty, price: t.price, fee: t.fee || 0}; }));
     var total = lines.reduce(function (a, l) { return a + l.price * l.qty; }, 0);
+    var fees = lines.reduce(function (a, l) { return a + l.fee * l.qty; }, 0);
     var box = h('div', {class: 'stack'});
     lines.forEach(function (l) {
       box.appendChild(h('div', {class: 'sumrow'}, h('span', null, l.label), h('span', null, GP.m(l.price * l.qty))));
     });
-    box.appendChild(h('div', {class: 'sumrow big'}, h('span', null, T('Tickets')), h('span', null, GP.m(total))));
+    box.appendChild(h('div', {class: 'sumrow'}, h('span', null, T('Tickets')), h('span', null, GP.m(total))));
+    box.appendChild(h('div', {class: 'sumrow'}, h('span', null, T('Service fee')), h('span', null, GP.m(fees))));
+    box.appendChild(h('div', {class: 'sumrow big'}, h('span', null, T('Total')), h('span', null, GP.m(total + fees))));
     mount.appendChild(GP.title(T('Your basket'), T('This demo stops here: no checkout, no payment, no seats held.')));
     mount.appendChild(h('div', {class: 'cols-ev'},
       h('div', {class: 'stack'},
         K.card(T('Seats'), h('div', {class: 'stack'}, box,
           h('p', {class: 'muted'}, T('This is what you picked. It is kept in this browser, so it is still here after a reload. Nothing is reserved and nothing is charged.')))),
         K.card(T('Price'), h('div', {class: 'stack'}, box,
-          h('p', {class: 'muted'}, T('Ticket prices as shown on the event page. Service fees are quoted by the server, which does not have this basket, so no fees are added here.'))))),
+          h('p', {class: 'muted'}, T('These are the prices and the service fee the event page quoted for this basket. Nothing is charged and no seat is held.')))),
+        K.card(T('Whose basket'), h('p', {class: 'muted'}, s.profile
+          ? T('This basket belongs to') + ' ' + s.profile + '. ' + T('It is kept in this browser, so it follows this device rather than the account.')
+          : T('No demo profile is picked, so this basket is not tied to a member. Pick a profile from the header if you want one.')))),
       h('aside', {class: 'sticky'}, K.card(s.event.title, h('div', {class: 'stack'},
         h('div', {class: 'muted'}, GP.when(s.event.starts_at) + ' \u00B7 ' + s.event.venue),
         h('a', {class: 'btn primary', href: '#/event/' + s.event.id}, T('Choose different seats')),
