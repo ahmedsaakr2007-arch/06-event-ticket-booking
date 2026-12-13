@@ -176,7 +176,13 @@
       if (e.key === 'Enter') { GP.cache.q = search.value; GP.go('browse/' + encodeURIComponent(search.value)); } }});
     GP.fanSearch = search;
     var who = h('button', {class: 'who', type: 'button', title: 'Switch profile', onclick: GP.switchProfile}, K.avatar('?', 28), h('span', {id: 'who-name'}, ''));
-    var nav = h('nav', {id: 'fnav'}, FAN_NAV.map(function (n) { return h('a', {href: '#/' + n[0], 'data-p': n[0]}, n[1]); }),
+    /* The basket lives in this browser, so the only way back to it is a link the
+       visitor can see: without this the page is reachable once and then lost. */
+    var held = GP.store.get('basket', null);
+    var count = held ? (held.seats || []).length + (held.types || []).reduce(function (a, t) { return a + (t.qty || 0); }, 0) : 0;
+    var nav = h('nav', {id: 'fnav'},
+      held && held.token ? h('a', {href: '#/checkout/' + held.token, 'data-p': 'checkout', class: 'gbasket-nav'}, GP.T('Basket') + (count ? ' (' + count + ')' : '')) : null,
+      FAN_NAV.map(function (n) { return h('a', {href: '#/' + n[0], 'data-p': n[0]}, n[1]); }),
       h('a', {href: '#/gate', onclick: function () { localStorage.removeItem('gp_mode'); }}, 'Switch'));
     root.appendChild(h('header', {class: 'ftop no-print'}, h('div', {class: 'ftop-in'},
       h('a', {class: 'fbrand', href: '#/home'}, h('span', {class: 'logo'}, K.icon('ticket', 20)), 'Gatepass'),
