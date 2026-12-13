@@ -16,7 +16,7 @@
     var table = mode === 'org' ? GP.ORG : GP.PAGES, name = mode === 'org' ? (p[1] || 'dashboard') : p[0];
     var fn = table[name] || (mode === 'org' ? table.dashboard : table.home);
     try { fn(mount); } catch (e) { K.fail(e); }
-    if (mode === 'org') GP.markOrg(); else GP.markFan(name, name === 'browse' ? p[2] : '');
+    if (mode === 'org') GP.markOrg(); else { GP.paintBasketNav(); GP.markFan(name, name === 'browse' ? p[2] : ''); }
     window.scrollTo(0, 0);
     if (window.I18N) I18N.apply();
   }
