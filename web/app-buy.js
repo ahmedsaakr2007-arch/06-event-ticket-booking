@@ -94,7 +94,13 @@
           h('p', {class: 'muted'}, T('Nothing is reserved and nothing is charged. This is a browse-only demo: choose your seats, see the price, and that is the end of the flow.')))),
         K.card(T('Price'), h('div', {class: 'stack'},
           h('div', {class: 'row'}, promo, h('button', {class: 'btn ghost', type: 'button', onclick: applyPromo}, T('Apply'))),
-          sumBox))),
+          sumBox)),
+        K.card(T('Whose basket'), h('p', {class: 'muted'}, (function () {
+          var held = GP.store.get('basket', null);
+          var who = held && held.token === token ? (held.profile || '') : '';
+          return who ? T('This basket belongs to') + ' ' + who + '. ' + T('It is kept in this browser, so it follows this device rather than the account.')
+            : T('No demo profile is picked, so this basket is not tied to a member. Pick a profile from the header if you want one.');
+        })()))),
       h('aside', {class: 'sticky'}, K.card(ev.title, h('div', {class: 'stack'},
         h('div', {class: 'muted'}, GP.when(ev.starts_at) + ' \u00B7 ' + ev.venue),
         h('a', {class: 'btn primary', href: '#/event/' + ev.id}, T('Choose different seats')),
