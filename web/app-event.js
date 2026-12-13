@@ -66,13 +66,19 @@
         })));
       }
       if (ev.presale) panelBody.appendChild(K.field(T('Presale code'), presale, T('Fan club members get early access.')));
-      panelBody.appendChild(h('div', {class: 'totalbar'}, h('span', null, tot.n + ' ' + T('tickets')), h('span', null, GP.m(tot.sub + tot.fees))));
+      panelBody.appendChild(h('div', {class: 'totalbar'}, h('span', null, tot.n === 1 ? T('1 ticket') : tot.n + ' ' + T('tickets')), h('span', null, GP.m(tot.sub + tot.fees))));
       if (tot.n) panelBody.appendChild(h('small', {class: 'muted'}, T('Includes') + ' ' + GP.m(tot.fees) + ' ' + T('in fees')));
       var canBuy = ev.state === 'on_sale' || ev.state === 'live';
       var btn = h('button', {class: 'btn primary', type: 'button', style: {width: '100%', justifyContent: 'center', marginTop: '12px', padding: '12px'}, disabled: !tot.n || !canBuy, onclick: reserve}, K.icon('ticket', 18), canBuy ? T('Get tickets') : st[0]);
       panelBody.appendChild(btn);
       panelBody.appendChild(h('div', {class: 'row', style: {marginTop: '10px', justifyContent: 'space-between'}},
-        h('button', {class: 'btn ghost sm', type: 'button', onclick: function () { if (!GP.cid()) { K.toast(T('Pick a demo profile to save events')); return; } GP.post('favorite', {event_id: ev.id}).then(function (r) { K.toast(r.fav ? T('Saved to your list') : T('Removed from your list')); }).catch(K.fail); }}, K.icon('heart', 14), T('Save')),
+        h('button', {class: 'btn ghost sm', type: 'button', onclick: function () {
+          /* Held in this browser, so a guest can save an event and it is still
+             there after a reload; a picked profile's server copy follows. */
+          var on = GP.toggleSaved(ev);
+          K.toast(on ? T('Saved to your list') : T('Removed from your list'));
+          if (GP.cid()) GP.post('favorite', {event_id: ev.id}).catch(function () {});
+        }}, K.icon('heart', 14), T('Save')),
         ev.state === 'sold_out' || ev.types.some(function (t) { return t.status === 'sold_out'; }) ? h('button', {class: 'btn soft sm', type: 'button', onclick: function () { waitModal(ev); }}, T('Join waitlist') + (ev.waiting ? ' (' + ev.waiting + ')' : '')) : null));
       if (window.I18N) I18N.apply();
     }
@@ -94,7 +100,7 @@
       };
       GP.post('hold', {event_id: ev.id, items: items, seat_ids: Object.keys(seats).map(Number), presale_code: presale.value}).then(function (r) {
         shown.token = r.token;
-        try { sessionStorage.setItem('gp_basket', JSON.stringify(shown)); } catch (err) {}
+        GP.store.set('basket', shown);
         GP.go('checkout/' + r.token);
       }).catch(function (e) { K.fail(e); GP.get('event', {id: ev.id}).then(function (n) { ev.types = n.types; drawPanel(); }); });
     }
