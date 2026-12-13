@@ -8,22 +8,23 @@
 
   GP.PAGES.checkout = function (mount) {
     var token = GP.arg(1);
-    K.loading(mount);
+    /* The browser holds what the visitor picked, so the basket is drawn from
+       there first and the server is asked to add what only it knows (service
+       fees, a promo). The demo server keeps a database per instance, so the
+       basket can land on an instance that never saw it. */
+    var stored = GP.store.get('basket', null);
+    var fromBrowser = !!(stored && stored.event && stored.token === token);
+    if (fromBrowser) buildFromStored(mount, stored, token); else K.loading(mount);
     GP.get('hold/info', {token: token}).then(function (info) {
       K.clear(mount); build(mount, info, token); if (window.I18N) I18N.apply();
     }).catch(function (e) {
-      /* The host keeps a database per instance, so the basket the visitor just
-         made can land on an instance that never saw it. What they picked is in
-         sessionStorage: show that rather than "this basket is gone". */
-      var stored = null;
-      try { stored = JSON.parse(sessionStorage.getItem('gp_basket') || 'null'); } catch (err) {}
+      if (fromBrowser) return;
       K.clear(mount);
-      if (stored && stored.event && stored.token === token) { buildFromStored(mount, stored); return; }
       mount.appendChild(GP.empty('alert', T('This basket is gone'), e.message, h('a', {class: 'btn primary', href: '#/home'}, T('Back to events'))));
     });
   };
 
-  function buildFromStored(mount, s) {
+  function buildFromStored(mount, s, token) {
     var lines = s.seats.map(function (x) { return {label: x.label, qty: 1, price: x.price}; })
       .concat((s.types || []).map(function (t) { return {label: t.qty + ' \u00D7 ' + t.name, qty: t.qty, price: t.price}; }));
     var total = lines.reduce(function (a, l) { return a + l.price * l.qty; }, 0);
@@ -36,8 +37,9 @@
     mount.appendChild(h('div', {class: 'cols-ev'},
       h('div', {class: 'stack'},
         K.card(T('Seats'), h('div', {class: 'stack'}, box,
-          h('p', {class: 'muted'}, T('This is what you picked. The demo server keeps its database per instance, so it no longer holds this basket; nothing is reserved and nothing is charged.')))),
-        K.card(T('Price'), h('p', {class: 'muted'}, T('Ticket prices as shown on the event page. Service fees and any promo are quoted by the server, which no longer has this basket.')))),
+          h('p', {class: 'muted'}, T('This is what you picked. It is kept in this browser, so it is still here after a reload. Nothing is reserved and nothing is charged.')))),
+        K.card(T('Price'), h('div', {class: 'stack'}, box,
+          h('p', {class: 'muted'}, T('Ticket prices as shown on the event page. Service fees are quoted by the server, which does not have this basket, so no fees are added here.'))))),
       h('aside', {class: 'sticky'}, K.card(s.event.title, h('div', {class: 'stack'},
         h('div', {class: 'muted'}, GP.when(s.event.starts_at) + ' \u00B7 ' + s.event.venue),
         h('a', {class: 'btn primary', href: '#/event/' + s.event.id}, T('Choose different seats')),
