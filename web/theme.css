@@ -67,6 +67,12 @@ h1, h2, h3 { font-family: var(--head-font); font-weight: 800; letter-spacing: -.
 .ftop .icon-btn { color: #E6ECF1; } .ftop .icon-btn:hover { background: var(--bar-soft); }
 .ftop select.lang { background: var(--bar-soft); color: #FFFFFF; border-color: #4A5662; max-width: 120px; }
 .who { display: flex; align-items: center; gap: 8px; background: var(--bar-soft); border: 0; color: #FFFFFF; padding: 5px 10px 5px 6px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 13px; }
+/* The fan nav is wider than a phone: it scrolls, and the fade on the right edge
+   is the cue that there are more destinations, so the last tab is not invisible. */
+#fnav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); }
+#fnav::-webkit-scrollbar { display: none; }
+#fnav a { white-space: nowrap; }
 .cats { background: var(--card); border-bottom: 1px solid var(--line); }
 .cats-in { max-width: 1280px; margin: 0 auto; padding: 0 18px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .cats a { padding: 12px 14px; font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; font-size: 14px; }
