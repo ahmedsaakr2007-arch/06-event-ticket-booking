@@ -32,7 +32,7 @@
       h('div', {class: 'grid cols-2'}, detail('clock', T('Doors open'), ev.doors_at ? GP.time(ev.doors_at) : GP.time(ev.starts_at)), detail('pin', T('Venue'), (vi.name || '') + ', ' + (vi.address || '')),
         detail('users', T('Age'), ev.age_min ? ev.age_min + '+' : T('All ages')), detail('user', T('Presented by'), org.name || ''),
         detail('pay', T('Refunds'), ev.refundable ? T('Until') + ' ' + GP.when(ev.refund_until) : T('No refunds')), detail('tag', T('Fees'), T('10% + $1.50 per paid ticket'))))));
-    if (ev.seating === 'reserved') left.appendChild(K.card(T('Choose your seats'), h('div', null, h('div', {class: 'tierkey', id: 'tierkey'}), h('div', {class: 'map-wrap', id: 'mapwrap'}), seatArea)));
+    if (ev.seating === 'reserved') left.appendChild(K.card(T('Choose your seats'), h('div', null, h('div', {class: 'tierkey', id: 'tierkey'}), h('div', {class: 'map-wrap', id: 'mapwrap'}), h('p', {class: 'muted', style: {fontSize: '12.5px', margin: '6px 0 0'}}, T('On a phone, swipe the map and the seat grid sideways to see the rest.')), seatArea)));
     var nrev = ev.reviews.length;
     left.appendChild(K.card(T('Reviews') + (nrev ? ' (' + nrev + ')' : ''), h('div', null,
       nrev ? h('p', {class: 'stars'}, '\u2605 ' + ev.rating + ' / 5') : h('p', {class: 'muted'}, T('No reviews yet.')),
@@ -72,7 +72,7 @@
       var btn = h('button', {class: 'btn primary', type: 'button', style: {width: '100%', justifyContent: 'center', marginTop: '12px', padding: '12px'}, disabled: !tot.n || !canBuy, onclick: reserve}, K.icon('ticket', 18), canBuy ? T('Get tickets') : st[0]);
       panelBody.appendChild(btn);
       panelBody.appendChild(h('div', {class: 'row', style: {marginTop: '10px', justifyContent: 'space-between'}},
-        h('button', {class: 'btn ghost sm', type: 'button', onclick: function () { GP.post('favorite', {event_id: ev.id}).then(function (r) { K.toast(r.fav ? T('Saved to your list') : T('Removed from your list')); }).catch(K.fail); }}, K.icon('heart', 14), T('Save')),
+        h('button', {class: 'btn ghost sm', type: 'button', onclick: function () { if (!GP.cid()) { K.toast(T('Pick a demo profile to save events')); return; } GP.post('favorite', {event_id: ev.id}).then(function (r) { K.toast(r.fav ? T('Saved to your list') : T('Removed from your list')); }).catch(K.fail); }}, K.icon('heart', 14), T('Save')),
         ev.state === 'sold_out' || ev.types.some(function (t) { return t.status === 'sold_out'; }) ? h('button', {class: 'btn soft sm', type: 'button', onclick: function () { waitModal(ev); }}, T('Join waitlist') + (ev.waiting ? ' (' + ev.waiting + ')' : '')) : null));
       if (window.I18N) I18N.apply();
     }
