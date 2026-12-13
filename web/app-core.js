@@ -17,7 +17,7 @@
   I('rocket', 'M5 19c1-4 3-6 5-7l4-4c3-3 5-4 6-4 0 1-1 3-4 6l-4 4c-1 2-3 4-7 5zM9 15l-2 4M14 10h.01');
 
   GP.mode = 'fan';
-  GP.cid = function () { return parseInt(localStorage.getItem('gp_cid') || '1', 10) || 1; };
+  GP.cid = function () { var v = parseInt(localStorage.getItem('gp_cid') || '0', 10); return isNaN(v) ? 0 : v; };
   GP.org = function () { return parseInt(localStorage.getItem('gp_org') || '1', 10) || 1; };
   function qs(o) { return Object.keys(o).filter(function (k) { return o[k] !== '' && o[k] !== null && o[k] !== undefined && o[k] !== false; }).map(function (k) { return k + '=' + encodeURIComponent(o[k] === true ? 1 : o[k]); }).join('&'); }
   GP.get = function (path, params) { var p = Object.assign({cid: GP.cid(), org: GP.org()}, params || {}); return K.api(path + '?' + qs(p)); };
@@ -154,7 +154,7 @@
     root.appendChild(h('div', {class: 'cats no-print'}, h('div', {class: 'cats-in', id: 'fcats'},
       [['', 'All events']].concat(GP.CATS.map(function (c) { return [c, c]; })).map(function (c) { return h('a', {href: c[0] ? '#/browse/~/' + c[0] : '#/browse', 'data-c': c[0]}, c[1]); }))));
     root.appendChild(h('main', {class: 'fmain', id: 'content'}));
-    root.appendChild(h('footer', {class: 'foot no-print'}, 'Gatepass. Tickets are held for 8 minutes while you check out. Refunds close 48 hours before the show.'));
+    root.appendChild(h('footer', {class: 'foot no-print'}, 'Gatepass demo. This is where you choose seats: no ticket is held, sold or refundable here. The real system would hold your seats while you pay.'));
     GP.loadWho();
   };
   GP.loadWho = function () {
