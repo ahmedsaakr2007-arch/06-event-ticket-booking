@@ -157,9 +157,19 @@
     GP.loadWho();
   };
   GP.loadWho = function () {
+    /* No profile is picked until the visitor picks one. A fresh visitor is a
+       guest, not somebody else's account with somebody else's tickets. */
+    var el = document.getElementById('who-name'), b = K.$('.who');
+    if (!localStorage.getItem('gp_cid')) {
+      GP.me = null;
+      if (el) el.textContent = GP.T('Guest');
+      if (b) { var av0 = b.firstChild; if (av0) b.replaceChild(K.avatar('Guest', 28), av0); }
+      return;
+    }
     GP.get('customer', {}).then(function (c) {
-      GP.me = c; var el = document.getElementById('who-name'); if (el) el.textContent = c.name.split(' ')[0] + ' \u00B7 ' + c.points + ' ' + GP.T('pts');
-      var b = K.$('.who'); if (b) { var av = b.firstChild; if (av) b.replaceChild(K.avatar(c.name, 28), av); }
+      GP.me = c;
+      if (el) el.textContent = c.name.split(' ')[0] + ' \u00B7 ' + c.points + ' ' + GP.T('pts');
+      if (b) { var av = b.firstChild; if (av) b.replaceChild(K.avatar(c.name, 28), av); }
     }).catch(function () {});
   };
   GP.switchProfile = function () {
