@@ -87,7 +87,16 @@
     }
     function reserve() {
       var items = ev.types.filter(function (t) { return qty[t.id]; }).map(function (t) { return {type_id: t.id, qty: qty[t.id]}; });
-      GP.post('hold', {event_id: ev.id, items: items, seat_ids: Object.keys(seats).map(Number), presale_code: presale.value}).then(function (r) { GP.go('checkout/' + r.token); }).catch(function (e) { K.fail(e); GP.get('event', {id: ev.id}).then(function (n) { ev.types = n.types; drawPanel(); }); });
+      var shown = {
+        event: {id: ev.id, title: ev.title, starts_at: ev.starts_at, venue: ev.venue},
+        seats: Object.keys(seats).map(function (k) { return seats[k]; }),
+        types: ev.types.filter(function (t) { return qty[t.id]; }).map(function (t) { return {name: t.name, qty: qty[t.id], price: t.price}; })
+      };
+      GP.post('hold', {event_id: ev.id, items: items, seat_ids: Object.keys(seats).map(Number), presale_code: presale.value}).then(function (r) {
+        shown.token = r.token;
+        try { sessionStorage.setItem('gp_basket', JSON.stringify(shown)); } catch (err) {}
+        GP.go('checkout/' + r.token);
+      }).catch(function (e) { K.fail(e); GP.get('event', {id: ev.id}).then(function (n) { ev.types = n.types; drawPanel(); }); });
     }
 
     /* ---- seat map */
