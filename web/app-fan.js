@@ -79,14 +79,22 @@
 
   /* ------------------------------------------------------------ saved and waitlist */
   P.saved = function (mount) {
+    /* The saved list belongs to the visitor and is held in this browser: it
+       works before a demo profile is picked, and it survives the demo server
+       putting a request on an instance that never saw the heart. The server
+       list is folded in as a copy when a profile is picked. */
+    var mine = GP.savedList();
     K.loading(mount);
-    Promise.all([GP.get('favorites'), GP.get('waitlist')]).then(function (r) {
+    Promise.all([GP.get('favorites').catch(function () { return []; }), GP.get('waitlist')]).then(function (r) {
+      var seen = {}, all = mine.slice();
+      all.forEach(function (c) { seen[c.id] = 1; });
+      (r[0] || []).forEach(function (c) { if (!seen[c.id]) { seen[c.id] = 1; all.push(c); } });
       K.clear(mount);
       mount.appendChild(GP.title(T('Saved events'), T('Tap the heart on any event to keep it here.')));
-      mount.appendChild(r[0].length ? h('div', {class: 'egrid'}, r[0].map(GP.ecard)) : GP.empty('heart', T('Nothing saved yet'), T('Browse events and tap the heart.'), h('a', {class: 'btn primary', href: '#/browse'}, T('Browse events'))));
+      mount.appendChild(all.length ? h('div', {class: 'egrid'}, all.map(GP.ecard)) : GP.empty('heart', T('Nothing saved yet'), T('Browse events and tap the heart.'), h('a', {class: 'btn primary', href: '#/browse'}, T('Browse events'))));
       mount.appendChild(h('div', {class: 'sechead'}, h('h2', null, 'Your waitlists')));
       mount.appendChild(r[1].length ? K.card(null, h('div', {class: 'list'}, r[1].map(function (w) {
-        return h('div', {class: 'item', style: {cursor: 'pointer'}, onclick: function () { GP.go('event/' + w.event_id); }}, h('div', {class: 'grow'}, h('b', null, w.title), h('small', null, w.qty + ' ' + T('tickets') + ' \u00B7 ' + GP.stamp(w.created_at))),
+        return h('div', {class: 'item', style: {cursor: 'pointer'}, onclick: function () { GP.go('event/' + w.event_id); }}, h('div', {class: 'grow'}, h('b', null, w.title), h('small', null, (w.qty === 1 ? T('1 ticket') : w.qty + ' ' + T('tickets')) + ' \u00B7 ' + GP.stamp(w.created_at))),
           K.badge(w.status === 'notified' ? T('Tickets are back') : w.status === 'converted' ? T('Bought') : T('Waiting'), w.status === 'notified' ? 'ok' : 'info'));
       }))) : h('p', {class: 'muted'}, T('You are not on any waitlist.')));
     }).catch(K.fail);
