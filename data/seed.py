@@ -120,7 +120,7 @@ def seed(path: str) -> None:
     cust_ids = []
     for n, name in enumerate(NAMES):
         email = name.lower().replace(" ", ".") + "@example.com"
-        cust_ids.append(db.insert("customers", {"name": name, "email": email, "phone": f"+20 10{rng.randint(10000000, 99999999)}", "city": CITIES[n % len(CITIES)],
+        cust_ids.append(db.insert("customers", {"name": name, "email": email, "phone": f"000 0000 {rng.randint(1000, 9999)}", "city": CITIES[n % len(CITIES)],
                                                 "created_at": ts(now - timedelta(days=rng.randint(40, 400)))}))
 
     # ---------------------------------------------------------------- events
