@@ -1,5 +1,13 @@
 # Gatepass - Event Ticket Booking
 
+## Hosted demo
+Live at https://gatepass-beta-six.vercel.app/ - no install.
+The hosted demo seeds its database per instance, so it shows the screens with made-up
+data and keeps your own choices in your browser.
+The preview ends at the basket: no seat hold, no checkout, no payment.
+Running it locally gives the desktop window and a real SQLite file in the project folder.
+Every event, seat and price in the demo is invented.
+
 Python desktop app for selling tickets to events: browse the events on sale, choose a ticket tier or pick seats on the map, hold the tickets for eight minutes while you pay at the demo checkout, and run the sales side from the organiser console. Python 3.10+ and the standard library only, with pywebview optional for the app window and SQLite for the data.
 
 Demo data is created on first run. Every event, name and order in it is made up.
