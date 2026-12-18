@@ -36,7 +36,7 @@
     box.appendChild(h('div', {class: 'sumrow'}, h('span', null, T('Tickets')), h('span', null, GP.m(total))));
     box.appendChild(h('div', {class: 'sumrow'}, h('span', null, T('Service fee')), h('span', null, GP.m(fees))));
     box.appendChild(h('div', {class: 'sumrow big'}, h('span', null, T('Total')), h('span', null, GP.m(total + fees))));
-    mount.appendChild(GP.title(T('Your basket'), T('This demo stops here: no checkout, no payment, no seats held.')));
+    mount.appendChild(GP.title(T('Your basket'), T('Nothing is charged and no seat is held: this page ends at the basket.')));
     mount.appendChild(h('div', {class: 'cols-ev'},
       h('div', {class: 'stack'},
         K.card(T('Seats'), h('div', {class: 'stack'}, box,
@@ -87,7 +87,7 @@
 
     mount.appendChild(h('div', {class: 'row no-print', style: {marginBottom: '10px'}},
       h('a', {onclick: back}, '\u2039 ' + T('Back to the event'))));
-    mount.appendChild(GP.title(T('Your basket'), T('This demo stops here: no checkout, no payment, no seats held.')));
+    mount.appendChild(GP.title(T('Your basket'), T('Nothing is charged and no seat is held: this page ends at the basket.')));
     mount.appendChild(h('div', {class: 'cols-ev'},
       h('div', {class: 'stack'},
         K.card(T('Seats'), h('div', {class: 'stack'}, h('div', null, seatsLine),
