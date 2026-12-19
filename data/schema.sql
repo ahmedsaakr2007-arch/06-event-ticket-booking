@@ -42,7 +42,8 @@ CREATE TABLE IF NOT EXISTS event_seats (
 CREATE INDEX IF NOT EXISTS ix_seats_event ON event_seats(event_id, section_id, status);
 
 CREATE TABLE IF NOT EXISTS customers (
-  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, phone TEXT DEFAULT '', city TEXT DEFAULT '',
+  owner TEXT NOT NULL DEFAULT '',
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT DEFAULT '', city TEXT DEFAULT '',
   points INTEGER DEFAULT 0, marketing INTEGER DEFAULT 1, created_at TEXT DEFAULT '');
 
 CREATE TABLE IF NOT EXISTS promos (
@@ -51,6 +52,7 @@ CREATE TABLE IF NOT EXISTS promos (
   starts TEXT DEFAULT '', ends TEXT DEFAULT '', min_tickets INTEGER DEFAULT 1, type_id INTEGER, active INTEGER DEFAULT 1);
 
 CREATE TABLE IF NOT EXISTS holds (
+  owner TEXT NOT NULL DEFAULT '',
   id INTEGER PRIMARY KEY, token TEXT NOT NULL UNIQUE, event_id INTEGER NOT NULL REFERENCES events(id), customer_id INTEGER,
   expires_at TEXT NOT NULL, status TEXT DEFAULT 'active', created_at TEXT DEFAULT '');     -- active, expired, converted, released
 
@@ -59,12 +61,14 @@ CREATE TABLE IF NOT EXISTS hold_items (
   seat_id INTEGER, qty INTEGER DEFAULT 1, price INTEGER DEFAULT 0);
 
 CREATE TABLE IF NOT EXISTS orders (
+  owner TEXT NOT NULL DEFAULT '',
   id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, event_id INTEGER NOT NULL REFERENCES events(id), customer_id INTEGER REFERENCES customers(id),
   buyer_name TEXT DEFAULT '', buyer_email TEXT DEFAULT '', status TEXT DEFAULT 'paid',   -- paid, refunded, part_refunded, cancelled
   subtotal INTEGER DEFAULT 0, fees INTEGER DEFAULT 0, discount INTEGER DEFAULT 0, total INTEGER DEFAULT 0, promo_id INTEGER,
   method TEXT DEFAULT 'card', created_at TEXT DEFAULT '', channel TEXT DEFAULT 'web');    -- web, door, comp
 
 CREATE TABLE IF NOT EXISTS tickets (
+  owner TEXT NOT NULL DEFAULT '',
   id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), event_id INTEGER NOT NULL REFERENCES events(id),
   type_id INTEGER NOT NULL REFERENCES ticket_types(id), seat_id INTEGER, holder_name TEXT DEFAULT '', holder_email TEXT DEFAULT '',
   code TEXT NOT NULL UNIQUE, status TEXT DEFAULT 'valid', price INTEGER DEFAULT 0, fee INTEGER DEFAULT 0,       -- valid, used, refunded, void
@@ -72,6 +76,7 @@ CREATE TABLE IF NOT EXISTS tickets (
 CREATE INDEX IF NOT EXISTS ix_tickets_event ON tickets(event_id, status);
 
 CREATE TABLE IF NOT EXISTS waitlist (
+  owner TEXT NOT NULL DEFAULT '',
   id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL REFERENCES events(id), type_id INTEGER, customer_id INTEGER, email TEXT NOT NULL,
   qty INTEGER DEFAULT 1, status TEXT DEFAULT 'waiting', created_at TEXT DEFAULT '');       -- waiting, notified, converted
 
@@ -82,14 +87,17 @@ CREATE TABLE IF NOT EXISTS transfers (
   id INTEGER PRIMARY KEY, ticket_id INTEGER NOT NULL REFERENCES tickets(id), from_email TEXT, to_email TEXT, to_name TEXT, at TEXT);
 
 CREATE TABLE IF NOT EXISTS refunds (
+  owner TEXT NOT NULL DEFAULT '',
   id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), amount INTEGER DEFAULT 0, fee_refunded INTEGER DEFAULT 0,
   reason TEXT DEFAULT '', at TEXT, by TEXT DEFAULT 'buyer');
 
 CREATE TABLE IF NOT EXISTS reviews (
+  owner TEXT NOT NULL DEFAULT '',
   id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL REFERENCES events(id), customer_id INTEGER REFERENCES customers(id),
   rating INTEGER DEFAULT 5, text TEXT DEFAULT '', at TEXT);
 
 CREATE TABLE IF NOT EXISTS favorites (
+  owner TEXT NOT NULL DEFAULT '',
   customer_id INTEGER NOT NULL REFERENCES customers(id), event_id INTEGER NOT NULL REFERENCES events(id), PRIMARY KEY (customer_id, event_id));
 
 CREATE TABLE IF NOT EXISTS payouts (
@@ -98,3 +106,6 @@ CREATE TABLE IF NOT EXISTS payouts (
 
 CREATE TABLE IF NOT EXISTS activity_log (
   id INTEGER PRIMARY KEY, at TEXT, actor TEXT, action TEXT, detail TEXT DEFAULT '');
+
+-- One customer per email per visitor.
+CREATE UNIQUE INDEX IF NOT EXISTS ux_customers_email_owner ON customers(email, owner);
