@@ -366,3 +366,6 @@ main small, .osmain small, .oswrap small, small.muted, small, em, em.up, em.down
 @media (max-width: 900px) { .catgrid > * { flex-basis: calc((100% - 36px) / 4); } }
 @media (max-width: 700px) { .catgrid > * { flex-basis: calc((100% - 24px) / 3); } }
 @media (max-width: 520px) { .catgrid > * { flex-basis: calc((100% - 12px) / 2); } }
+
+/* the demo line sits where the person acts, at the 14px floor, never a banner */
+.demo-note { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; }

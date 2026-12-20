@@ -40,7 +40,8 @@
     mount.appendChild(h('div', {class: 'cols-ev'},
       h('div', {class: 'stack'},
         K.card(T('Seats'), h('div', {class: 'stack'}, box,
-          h('p', {class: 'muted'}, T('This is what you picked. It is kept in this browser, so it is still here after a reload. Nothing is reserved and nothing is charged.')))),
+          h('p', {class: 'muted'}, T('This is what you picked. It is kept in this browser, so it is still here after a reload. Nothing is reserved and nothing is charged.')),
+          h('p', {class: 'demo-note'}, T('This is a demonstration build with sample data: the events, the seats and the prices are examples.')))),
         K.card(T('Price'), h('div', {class: 'stack'}, box,
           h('p', {class: 'muted'}, T('These are the prices and the service fee the event page quoted for this basket. Nothing is charged and no seat is held.')))),
         K.card(T('Whose basket'), h('p', {class: 'muted'}, s.profile
