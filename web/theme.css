@@ -358,3 +358,11 @@ main small, .osmain small, .oswrap small, small.muted, small, em, em.up, em.down
 .field small, .stat small, .cell small, .item small, .pal-list small, th { font-size: 14px; }
 
 .brandrow small, .brandrow small.muted, #osb .brandrow small { font-size: 14px; }
+
+/* category grid: every row centres, so an odd leftover tile sits under the others instead of hard left */
+.catgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.catgrid > * { flex: 0 0 calc((100% - 72px) / 7); }
+@media (max-width: 1200px) { .catgrid > * { flex-basis: calc((100% - 48px) / 5); } }
+@media (max-width: 900px) { .catgrid > * { flex-basis: calc((100% - 36px) / 4); } }
+@media (max-width: 700px) { .catgrid > * { flex-basis: calc((100% - 24px) / 3); } }
+@media (max-width: 520px) { .catgrid > * { flex-basis: calc((100% - 12px) / 2); } }
