@@ -28,7 +28,7 @@
       });
     }
     var st = GP.stateInfo(ev.state);
-    var hero = h('section', {class: 'ehero', style: {background: GP.grad(ev.hue)}}, h('div', {class: 'shade'}), h('div', {class: 'txt'},
+    var hero = h('section', {class: 'ehero', style: {background: GP.photo(ev, 'hero')}}, h('div', {class: 'shade'}), h('div', {class: 'txt'},
       h('div', {class: 'row'}, h('span', {class: 'pill', style: {background: '#FFFFFF', color: '#1F262D'}}, ev.category), ev.state !== 'on_sale' ? h('span', {class: 'pill ' + st[1]}, st[0]) : null,
         ev.age_min ? h('span', {class: 'pill warn'}, ev.age_min + '+') : null),
       h('h1', null, ev.title), h('p', null, ev.subtitle),

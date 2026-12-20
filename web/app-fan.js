@@ -11,7 +11,7 @@
       if (d.hero.length) mount.appendChild(hero(d.hero));
       mount.appendChild(h('div', {class: 'sechead'}, h('h2', null, 'Browse by category')));
       mount.appendChild(h('div', {class: 'catgrid'}, d.categories.map(function (c) {
-        return h('div', {class: 'cattile', style: {background: GP.grad(GP.catHue[c.name] || 210)}, role: 'link', tabindex: '0', onclick: function () { GP.go('browse/~/' + c.name); },
+        return h('div', {class: 'cattile', style: {background: GP.photo(c)}, role: 'link', tabindex: '0', onclick: function () { GP.go('browse/~/' + c.name); },
           onkeydown: function (e) { if (e.key === 'Enter') GP.go('browse/~/' + c.name); }}, h('span', null, c.name), h('small', null, c.count + ' ' + T(c.count === 1 ? 'event' : 'events')));
       })));
       [[T('Trending this week'), d.trending], [T('This weekend'), d.weekend], [d.city ? T('Near') + ' ' + d.city : T('Near you'), d.near], [T('Picked for you'), d.for_you], [T('Just added'), d.new], [T('Free events'), d.free]]
@@ -29,7 +29,7 @@
     var el = h('section', {class: 'hero', 'aria-roledescription': 'carousel'}, bg, h('div', {class: 'shade'}), txt, dots);
     function show(n) {
       i = n; var c = list[n];
-      bg.style.background = GP.grad(c.hue);
+      bg.style.background = GP.photo(c, 'hero');
       K.clear(txt);
       txt.appendChild(h('span', {class: 'tag'}, c.category));
       txt.appendChild(h('h1', null, c.title)); txt.appendChild(h('p', null, c.subtitle + ' \u00B7 ' + GP.when(c.starts_at) + ' \u00B7 ' + c.venue + ', ' + c.city));

@@ -244,3 +244,117 @@ a.btn, a.btn:hover { text-decoration: none; }
   .rail { grid-auto-columns: minmax(200px, 72%); }
   .tbl-scroll { -webkit-overflow-scrolling: touch; }
 }
+
+/* ---------------------------------------------------------------- house standard pass
+   Real event photographs behind the posters and the hero, 44px targets, 14px text floor. */
+
+/* the front door: a photograph, not a flat dark page */
+.gate { background: #0a0f1c url("img/events/hero.jpg") center / cover no-repeat; }
+.gate::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 10, 24, .55) 0%, rgba(6, 10, 24, .72) 55%, rgba(6, 10, 24, .90) 100%); }
+.gate-in { position: relative; z-index: 1; }
+
+/* posters: the photograph carries the card, the badge and the name sit on top of it */
+.poster { background-color: #101a2e; }
+.poster::before { background: linear-gradient(0deg, rgba(6, 10, 24, .92) 0%, rgba(6, 10, 24, .45) 42%, rgba(6, 10, 24, 0) 72%); }
+.poster b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; font-size: 20px; text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+.poster .cat { font-size: 14px; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.poster .heart { width: 44px; height: 44px; top: 8px; inset-inline-end: 8px; }
+.cattile { position: relative; overflow: hidden; color: #fff; }
+.cattile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 10, 24, .25) 0%, rgba(6, 10, 24, .82) 100%); }
+.cattile > * { position: relative; z-index: 1; }
+.cattile small, .cattile span { color: #fff; }
+
+/* 44px targets */
+a.fbrand, .fnav a, #fnav a, .fnav button, .search input, .search button,
+.chip, .cats-in a, .cats-in button, .tabs button, .egrid .ecard, .rail .ecard { min-height: 44px; }
+.search input { height: 44px; }
+.chip { display: inline-flex; align-items: center; }
+
+/* 14px text floor */
+.poster .cat { font-size: 14px; }
+.ecard .cat, span.cat { font-size: 14px; }
+.ecard small, .cattile small { font-size: 14px; }
+span.when, span.where { font-size: 14px; }
+#who-name { font-size: 14px; }
+.cattile span { font-size: 14px; }
+
+/* long names at the narrow end: two lines, then ellipsis, never past the card */
+@media (max-width: 430px) {
+  .poster b { font-size: 17px; }
+  .poster { aspect-ratio: 4 / 3; }
+}
+
+/* ---------------------------------------------------------------- house standard pass, part 2
+   Remaining targets and small text, named the way the markup actually writes them. */
+.search input { height: 44px; min-height: 44px; }
+select.lang { min-height: 44px; height: 44px; padding-block: 8px; font-size: 14px; }
+.icon-btn { width: 44px; height: 44px; flex: 0 0 auto; }
+button.who { min-height: 44px; }
+.hero .dots button { width: 44px; height: 44px; position: relative; }
+.hero .dots button::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
+.hero .dots button.on::after { background: #fff; }
+a[href="#/browse"], .sechead a { min-height: 44px; display: inline-flex; align-items: center; }
+
+span.tag { font-size: 14px; }
+span.when, span.where, span.price { font-size: 14px; }
+span.pill.hot { font-size: 14px; }
+span.cat, .poster .cat { font-size: 14px; }
+.cattile small, .ecard small { font-size: 14px; }
+
+/* ---------------------------------------------------------------- house standard pass, part 3
+   Specificity to match the rules they override. */
+.fsearch input, .search input, .fnav input { height: 44px; min-height: 44px; }
+.ebody .when, .ebody .where, .ebody .price, .ebody .tag, .ebody .pill, .ebody .pill.hot { font-size: 14px; }
+.ebody .where { font-size: 14px; }
+.ebody .when { font-size: 14px; }
+.ebody .pill, .ebody .pill.hot { font-size: 14px; padding: 3px 9px; }
+.poster .cat { font-size: 14px; }
+
+.hero .tag, .hero span.tag { font-size: 14px; padding: 4px 10px; }
+footer.foot, footer.foot a, footer.foot span { font-size: 14px; }
+
+/* category tiles: photograph with the name and count at the bottom, readable on any photo */
+.cattile { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 12px; }
+.cattile::before { background: linear-gradient(180deg, rgba(6, 10, 24, .30) 0%, rgba(6, 10, 24, .62) 55%, rgba(6, 10, 24, .90) 100%); }
+.cattile span, .cattile small { text-shadow: 0 1px 6px rgba(0, 0, 0, .55); }
+.hero .dots button { background: transparent; }
+.hero .dots button::after { inset: 17px; }
+.gate::before { background: linear-gradient(180deg, rgba(6, 10, 24, .42) 0%, rgba(6, 10, 24, .66) 55%, rgba(6, 10, 24, .88) 100%); }
+
+.cattile { min-height: 96px; }
+.cattile::before { background: linear-gradient(180deg, rgba(6, 10, 24, .10) 0%, rgba(6, 10, 24, .45) 48%, rgba(6, 10, 24, .88) 100%); }
+
+@media (max-width: 560px) {
+  .hero { min-height: 0; }
+  .hero .txt { padding: 18px 16px 20px; }
+  .hero h1 { font-size: clamp(22px, 7.4vw, 32px); }
+  .hero p { font-size: 14px; }
+  .hero .dots { top: 10px; inset-inline-end: 10px; bottom: auto; }
+  .hero .row { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 560px) {
+  .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; }
+  .hero .txt { order: 1; }
+  .hero .dots { position: static; order: 2; justify-content: flex-end; padding: 0 16px 12px; gap: 2px; }
+}
+
+/* ---------------------------------------------------------------- house standard pass: organizer console */
+#osb a.nav, .osb a.nav { min-height: 44px; display: flex; align-items: center; }
+#osb select, .osb select, #osb .btn, .osb .btn, a.btn.primary { min-height: 44px; }
+a.btn.primary { display: inline-flex; align-items: center; justify-content: center; }
+#osb small, .osb small, #osb small.muted, .osb small.muted { font-size: 14px; }
+#osb em, .osb em, #osb em.up, .osb em.up { font-size: 14px; }
+#osb span.badge, .osb span.badge { font-size: 14px; padding: 3px 9px; }
+#osb .kpi small, .osb .kpi small { font-size: 14px; }
+/* event names in the console list wrap to two lines instead of being cut */
+#osb .evname span, .osb .evname span, #osb td span { overflow: visible; text-overflow: clip; }
+
+/* 14px floor across the console: labels, captions, deltas */
+main small, .osmain small, .oswrap small, small.muted, small, em, em.up, em.down, span.badge { font-size: 14px; }
+
+.kpi em, .kpi small, .kpi .lbl, .brand small, #osb .brand small, .osb .brand small, .tt small { font-size: 14px; }
+
+.field small, .stat small, .cell small, .item small, .pal-list small, th { font-size: 14px; }
+
+.brandrow small, .brandrow small.muted, #osb .brandrow small { font-size: 14px; }

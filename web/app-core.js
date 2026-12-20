@@ -63,6 +63,18 @@
   GP.CATS = ['Music', 'Sports', 'Comedy', 'Theatre', 'Festival', 'Conference', 'Workshop', 'Family'];
   GP.catHue = {Music: 330, Sports: 150, Comedy: 40, Theatre: 275, Festival: 20, Conference: 210, Workshop: 175, Family: 95};
   GP.grad = function (hue) { return 'linear-gradient(135deg, hsl(' + hue + ' 72% 36%), hsl(' + ((hue + 48) % 360) + ' 70% 20%))'; };
+  /* Real event photographs, one per category, kept in the repo (see img/events/CREDITS.md). */
+  GP.catPhoto = {Music: 'music', Sports: 'sports', Comedy: 'comedy', Theatre: 'theatre', Theater: 'theatre', Festival: 'festival', Conference: 'conference', Workshop: 'workshop', Family: 'festival'};
+  GP.photoKey = function (name) {
+    var n = String(name || '').trim();
+    n = n.charAt(0).toUpperCase() + n.slice(1).toLowerCase();
+    return GP.catPhoto[n] || 'crowd';
+  };
+  GP.photo = function (c, kind) {
+    var key = GP.photoKey(c && (c.category || c.name || c.type_name));
+    if (kind === 'hero' && key === 'crowd') key = 'hero';
+    return 'linear-gradient(180deg, rgba(6, 10, 24, .18) 0%, rgba(6, 10, 24, .52) 42%, rgba(6, 10, 24, .90) 100%), url("img/events/' + key + '.jpg") center / cover no-repeat';
+  };
   GP.title = function (t, sub, right) { return h('div', {class: 'page-title'}, h('div', null, h('h2', null, t), sub ? h('p', null, sub) : null), right || null); };
   /* Two steps, because the demo is browse-only: choose seats, then the basket.
      There is no checkout step to promise. */
@@ -84,7 +96,7 @@
   /* poster: a colour field made from the event hue, always with light text on a dark gradient */
   GP.poster = function (c, opts) {
     opts = opts || {};
-    var el = h('div', {class: 'poster', style: {background: GP.grad(c.hue)}}, h('i', {class: 'rings'}), h('span', {class: 'cat'}, c.category), opts.noTitle ? null : h('b', null, c.title));
+    var el = h('div', {class: 'poster', style: {background: GP.photo(c)}}, h('span', {class: 'cat'}, c.category), opts.noTitle ? null : h('b', null, c.title));
     if (opts.heart) {
       var hb = h('button', {class: 'heart' + (c.fav || GP.isSaved(c.id) ? ' on' : ''), type: 'button', 'aria-label': 'Save', onclick: function (e) {
         e.stopPropagation();
@@ -241,7 +253,7 @@
       var sel = h('select', {'aria-label': 'Organizer', onchange: function () { localStorage.setItem('gp_org', sel.value); GP.cache = {}; K.refresh(); }},
         orgs.map(function (o) { var op = h('option', {value: o.id}, o.name); if (o.id === GP.org()) op.selected = true; return op; }));
       K.clear(sb);
-      sb.appendChild(h('div', {class: 'brandrow'}, h('span', {class: 'logo org'}, K.icon('ticket', 20)), 'Gatepass', h('small', {class: 'muted', style: {fontWeight: 600, fontSize: '12px'}}, 'Organizer')));
+      sb.appendChild(h('div', {class: 'brandrow'}, h('span', {class: 'logo org'}, K.icon('ticket', 20)), 'Gatepass', h('small', {class: 'muted', style: {fontWeight: 600}}, 'Organizer')));
       sb.appendChild(h('div', {style: {padding: '0 6px 8px'}}, sel));
       sb.appendChild(h('a', {class: 'btn primary', href: '#/o/new', style: {margin: '4px 6px 10px', justifyContent: 'center'}, onclick: closeSb}, K.icon('plus', 16), 'Create event'));
       ORG_NAV.forEach(function (n) { sb.appendChild(h('a', {class: 'nav', href: '#/o/' + n[0], 'data-p': n[0], onclick: closeSb}, K.icon(n[1], 18), n[2])); });
