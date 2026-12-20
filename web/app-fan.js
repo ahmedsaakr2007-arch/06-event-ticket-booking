@@ -12,7 +12,7 @@
       mount.appendChild(h('div', {class: 'sechead'}, h('h2', null, 'Browse by category')));
       mount.appendChild(h('div', {class: 'catgrid'}, d.categories.map(function (c) {
         return h('div', {class: 'cattile', style: {background: GP.grad(GP.catHue[c.name] || 210)}, role: 'link', tabindex: '0', onclick: function () { GP.go('browse/~/' + c.name); },
-          onkeydown: function (e) { if (e.key === 'Enter') GP.go('browse/~/' + c.name); }}, h('span', null, c.name), h('small', null, c.count + ' ' + T('events')));
+          onkeydown: function (e) { if (e.key === 'Enter') GP.go('browse/~/' + c.name); }}, h('span', null, c.name), h('small', null, c.count + ' ' + T(c.count === 1 ? 'event' : 'events')));
       })));
       [[T('Trending this week'), d.trending], [T('This weekend'), d.weekend], [d.city ? T('Near') + ' ' + d.city : T('Near you'), d.near], [T('Picked for you'), d.for_you], [T('Just added'), d.new], [T('Free events'), d.free]]
         .forEach(function (r) { var s = GP.rail(r[0], r[1], function () { GP.go('browse'); }); if (s) mount.appendChild(s); });
