@@ -21,6 +21,15 @@ SCHEMA_PATH = os.path.join(_RESOURCE_DIR, "data", "schema.sql")
 DEFAULT_DB = os.environ.get("APP_DB") or os.path.join(_RUN_DIR, "gatepass.db")
 
 
+def remote_database() -> bool:
+    """True when the app is talking to the shared Turso database, not a local file."""
+    try:
+        import store
+    except Exception:
+        return False
+    return store.enabled()
+
+
 class Database:
     def __init__(self, path: str | None = None):
         self.path = path or DEFAULT_DB
@@ -28,9 +37,14 @@ class Database:
 
     def connect(self) -> sqlite3.Connection:
         if self._conn is None:
-            self._conn = sqlite3.connect(self.path, check_same_thread=False)
-            self._conn.row_factory = sqlite3.Row
-            self._conn.execute("PRAGMA foreign_keys = ON")
+            if remote_database():
+                import store
+                self._conn = store.connect()
+                self._conn.row_factory = store.Row
+            else:
+                self._conn = sqlite3.connect(self.path, check_same_thread=False)
+                self._conn.row_factory = sqlite3.Row
+                self._conn.execute("PRAGMA foreign_keys = ON")
         return self._conn
 
     def close(self) -> None:
@@ -39,6 +53,10 @@ class Database:
             self._conn = None
 
     def init_schema(self) -> None:
+        if remote_database():
+            # The schema file rebuilds every table. On the shared database that
+            # would wipe the demo for everyone, so it is never run against one.
+            raise RuntimeError("Refusing to rebuild the schema of the shared database")
         with open(SCHEMA_PATH, encoding="utf-8") as fh:
             self.connect().executescript(fh.read())
         self.connect().commit()

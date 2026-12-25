@@ -41,6 +41,12 @@ def _prepare_db():
     itself when no bundled file is there, so nothing breaks without it.
     """
     target = os.environ.get("APP_DB") or "/tmp/app.db"
+    try:
+        import store
+        if store.enabled():
+            return target   # the shared database already holds the demo data
+    except Exception:
+        pass
     if os.path.exists(target) or not os.path.exists(SEED_DB):
         return target
     folder = os.path.dirname(target)

@@ -10,14 +10,14 @@ from __future__ import annotations
 import os
 import sys
 
-from data.database import Database
+from data.database import Database, remote_database
 from data.seed import seed
 from logic.hub import GatepassHub
 
 
 def get_hub() -> GatepassHub:
     db = Database()
-    if not os.path.exists(db.path):        # first run: build and fill the database
+    if not remote_database() and not os.path.exists(db.path):        # first run: build and fill the database
         print("Empty database - loading sample data (a few seconds) ...")
         seed(db.path)
     db.connect()
