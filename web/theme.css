@@ -5,23 +5,25 @@
 :root {
   --font: "Figtree", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans Arabic", sans-serif;
   --head-font: var(--font);
-  --ink: #1F262D; --muted: #5A6570; --page-bg: #F4F6F8; --page-solid: #F4F6F8; --card: #FFFFFF; --head: #EEF2F6; --line: #DDE3E9; --field: #FFFFFF;
-  --accent: #026CDF; --accent-dark: #0258B8; --on-accent: #FFFFFF; --accent-soft: #E1EFFE; --soft-ink: #014B9C; --ring: #66A8F0; --brand: #026CDF;
-  --ok: #1B7F4B; --ok-bg: #D8F3E4; --ok-ink: #0E5232; --warn-bg: #FFEFC2; --warn-ink: #6B4A00; --bad: #C62828; --bad-bg: #FFDAD6; --bad-ink: #8A1C12;
+  --ink: #1E0A3C; --muted: #5A5A6B; --page-bg: #F7F7F8; --page-solid: #F7F7F8; --card: #FFFFFF; --head: #F1F2F4; --line: #DFE1E6; --field: #FFFFFF;
+  --accent: #E8542A; --accent-dark: #B83C15; --on-accent: #1E0A3C; --on-accent-hover: #FFFFFF; --accent-link: #B83C15; --accent-soft: #FDEAE3; --soft-ink: #8A2A08; --ring: #E8542A; --brand: #E8542A;
+  --focus-inner: #FFFFFF; --focus-outer: #1E0A3C;
+  --ok: #1B7F4B; --ok-bg: #D8F3E4; --ok-ink: #0E5232; --warn-bg: #FFEFC2; --warn-ink: #6B4A00; --bad: #B42318; --bad-bg: #FEE4E2; --bad-ink: #7A1710;
   --radius: 10px; --btn-radius: 6px; --field-radius: 6px; --shadow: 0 1px 2px rgba(31, 38, 45, .08), 0 3px 12px rgba(31, 38, 45, .06);
-  --bar: #1F262D; --bar-ink: #FFFFFF; --bar-soft: #2E3842; --bar-muted: #B7C2CC; --seat-free: #026CDF; --seat-sold: #AEB8C2; --seat-held: #E5A100; --seat-pick: #1B7F4B;
+  --bar: #1E0A3C; --bar-ink: #FFFFFF; --bar-soft: #2C1650; --bar-muted: #C3B9D6; --seat-free: #E8542A; --seat-sold: #AEB8C2; --seat-held: #E5A100; --seat-pick: #1B7F4B;
 }
 html.dark {
   --ink: #F2F5F8; --muted: #B7C2CC; --page-bg: #12171C; --page-solid: #12171C; --card: #1F262D; --head: #2A333C; --line: #36424D; --field: #12171C;
-  --accent: #5BA6FF; --accent-dark: #8CC0FF; --on-accent: #0B1722; --accent-soft: #163a63; --soft-ink: #CFE5FF; --ring: #5BA6FF; --brand: #5BA6FF;
-  --ok: #5FD59A; --ok-bg: #123F2A; --ok-ink: #B5F0D2; --warn-bg: #4A3A0A; --warn-ink: #FFE29A; --bad: #FF8F86; --bad-bg: #55201C; --bad-ink: #FFC9C3;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 3px 12px rgba(0, 0, 0, .3); --bar: #0B0F13; --bar-soft: #1F262D;
-  --seat-free: #5BA6FF; --seat-sold: #55616C; --seat-pick: #5FD59A;
+  --accent: #FF8A5C; --accent-dark: #FFB08C; --on-accent: #1E0A3C; --on-accent-hover: #1E0A3C; --accent-link: #FFB08C; --accent-soft: #3A1B2E; --soft-ink: #FFC9B4; --ring: #FF8A5C; --brand: #FF8A5C;
+  --focus-inner: #1E0A3C; --focus-outer: #FFFFFF;
+  --ok: #5FD59A; --ok-bg: #123F2A; --ok-ink: #B5F0D2; --warn-bg: #4A3A0A; --warn-ink: #FFE29A; --bad: #F97066; --bad-bg: #3A1613; --bad-ink: #FFD3CD;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 3px 12px rgba(0, 0, 0, .3); --bar: #12071F; --bar-soft: #1E0A3C;
+  --seat-free: #FF8A5C; --seat-sold: #55616C; --seat-pick: #5FD59A;
 }
 body.org {
-  --ink: #39364F; --muted: #5E5C74; --page-bg: #F8F7FA; --page-solid: #F8F7FA; --card: #FFFFFF; --head: #F1EFF6; --line: #DBDAE3; --field: #FFFFFF;
-  --accent: #D1410C; --accent-dark: #A8330A; --on-accent: #FFFFFF; --accent-soft: #FFE4DB; --soft-ink: #8A2A06; --ring: #F05537; --brand: #F05537;
-  --bar: #FFFFFF; --bar-ink: #39364F; --bar-soft: #F1EFF6; --bar-muted: #6F6C85; --link: #3659E3;
+  --ink: #1E0A3C; --muted: #5E5C74; --page-bg: #F7F7F8; --page-solid: #F7F7F8; --card: #FFFFFF; --head: #F1F2F4; --line: #DFE1E6; --field: #FFFFFF;
+  --accent: #D1410C; --accent-dark: #A8330A; --on-accent: #FFFFFF; --on-accent-hover: #FFFFFF; --accent-link: #A8330A; --accent-soft: #FFE4DB; --soft-ink: #8A2A06; --ring: #D1410C; --brand: #D1410C;
+  --bar: #FFFFFF; --bar-ink: #1E0A3C; --bar-soft: #F1EFF6; --bar-muted: #6F6C85; --link: #A8330A;
 }
 html.dark body.org {
   --ink: #F8F7FA; --muted: #C9C6DA; --page-bg: #190A32; --page-solid: #190A32; --card: #2A1550; --head: #36206A; --line: #46307F; --field: #190A32;
@@ -34,17 +36,17 @@ h1, h2, h3 { font-family: var(--head-font); font-weight: 800; letter-spacing: -.
 .btn.primary { background: var(--accent); color: var(--on-accent); }
 
 /* ------------------------------------------------ gate */
-.gate { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #1F262D; color: #FFFFFF; }
+.gate { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bar); color: var(--bar-ink); }
 .gate-in { max-width: 980px; width: 100%; }
 .gate h1 { font-size: 44px; line-height: 1.05; margin: 0 0 8px; color: #FFFFFF; }
 .gate .lead { color: #B7C2CC; max-width: 560px; margin: 0 0 28px; font-size: 16px; }
 .gate .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; margin-bottom: 26px; color: #FFFFFF; }
-.logo { width: 36px; height: 36px; border-radius: 9px; background: #026CDF; color: #FFFFFF; display: grid; place-items: center; }
+.logo { width: 36px; height: 36px; border-radius: 9px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
 .logo.org { background: #F05537; }
 .faces { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .face { border-radius: 16px; padding: 26px; display: grid; gap: 12px; text-align: start; cursor: pointer; border: 0; font: inherit; }
 .face h2 { margin: 0; font-size: 24px; } .face p { margin: 0; font-size: 14.5px; }
-.face.fan { background: #026CDF; color: #FFFFFF; } .face.fan h2, .face.fan p { color: #FFFFFF; }
+.face.fan { background: var(--accent); color: var(--on-accent); } .face.fan h2, .face.fan p { color: var(--on-accent); }
 .face.fan:hover { background: #0258B8; }
 .face.orgf { background: #FFFFFF; color: #39364F; } .face.orgf h2, .face.orgf p { color: #39364F; }
 .face.orgf:hover { background: #FFE4DB; }
@@ -63,7 +65,7 @@ h1, h2, h3 { font-family: var(--head-font); font-weight: 800; letter-spacing: -.
 .fsearch .ico { position: absolute; inset-inline-start: 11px; top: 50%; transform: translateY(-50%); color: #5A6570; pointer-events: none; }
 .ftop nav { display: flex; gap: 2px; margin-inline-start: auto; align-items: center; }
 .ftop nav a { color: #E6ECF1; font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 6px; text-decoration: none; white-space: nowrap; }
-.ftop nav a:hover { background: var(--bar-soft); color: #FFFFFF; } .ftop nav a.on { background: #026CDF; color: #FFFFFF; }
+.ftop nav a:hover { background: var(--bar-soft); color: #FFFFFF; } .ftop nav a.on { background: var(--accent); color: var(--on-accent); }
 .ftop .icon-btn { color: #E6ECF1; } .ftop .icon-btn:hover { background: var(--bar-soft); }
 .ftop select.lang { background: var(--bar-soft); color: #FFFFFF; border-color: #4A5662; max-width: 120px; }
 .who { display: flex; align-items: center; gap: 8px; background: var(--bar-soft); border: 0; color: #FFFFFF; padding: 5px 10px 5px 6px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 13px; }
@@ -101,7 +103,7 @@ h1, h2, h3 { font-family: var(--head-font); font-weight: 800; letter-spacing: -.
 .hero .dots { position: absolute; inset-inline-end: 18px; bottom: 16px; display: flex; gap: 6px; }
 .hero .dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .45); cursor: pointer; padding: 0; }
 .hero .dots button.on { background: #FFFFFF; }
-.hero .btn.primary { background: #026CDF; color: #FFFFFF; font-size: 15px; padding: 11px 22px; }
+.hero .btn.primary { background: var(--accent); color: var(--on-accent); font-size: 15px; padding: 11px 22px; }
 .sechead { display: flex; align-items: baseline; gap: 12px; margin: 26px 0 12px; }
 .sechead h2 { margin: 0; font-size: 22px; } .sechead a { margin-inline-start: auto; font-weight: 700; font-size: 14px; cursor: pointer; }
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 16px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
