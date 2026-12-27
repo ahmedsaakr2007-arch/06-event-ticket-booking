@@ -6,7 +6,7 @@
   --font: "Figtree", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans Arabic", sans-serif;
   --head-font: var(--font);
   --ink: #1E0A3C; --muted: #5A5A6B; --page-bg: #F7F7F8; --page-solid: #F7F7F8; --card: #FFFFFF; --head: #F1F2F4; --line: #DFE1E6; --field: #FFFFFF;
-  --accent: #E8542A; --accent-dark: #B83C15; --on-accent: #1E0A3C; --on-accent-hover: #FFFFFF; --accent-link: #B83C15; --accent-soft: #FDEAE3; --soft-ink: #8A2A08; --ring: #E8542A; --brand: #E8542A;
+  --accent: #E8542A; --accent-dark: #B83C15; --on-accent: #1E0A3C; --on-accent-hover: #FFFFFF; --accent-link: #B83C15; --accent-soft: #FDEAE3; --soft-ink: #8A2A08; --ring: var(--ink); --brand: #E8542A;
   --focus-inner: #FFFFFF; --focus-outer: #1E0A3C;
   --ok: #1B7F4B; --ok-bg: #D8F3E4; --ok-ink: #0E5232; --warn-bg: #FFEFC2; --warn-ink: #6B4A00; --bad: #B42318; --bad-bg: #FEE4E2; --bad-ink: #7A1710;
   --radius: 10px; --btn-radius: 6px; --field-radius: 6px; --shadow: 0 1px 2px rgba(31, 38, 45, .08), 0 3px 12px rgba(31, 38, 45, .06);
@@ -14,7 +14,7 @@
 }
 html.dark {
   --ink: #F2F5F8; --muted: #B7C2CC; --page-bg: #12171C; --page-solid: #12171C; --card: #1F262D; --head: #2A333C; --line: #36424D; --field: #12171C;
-  --accent: #FF8A5C; --accent-dark: #FFB08C; --on-accent: #1E0A3C; --on-accent-hover: #1E0A3C; --accent-link: #FFB08C; --accent-soft: #3A1B2E; --soft-ink: #FFC9B4; --ring: #FF8A5C; --brand: #FF8A5C;
+  --accent: #FF8A5C; --accent-dark: #FFB08C; --on-accent: #1E0A3C; --on-accent-hover: #1E0A3C; --accent-link: #FFB08C; --accent-soft: #3A1B2E; --soft-ink: #FFC9B4; --ring: var(--ink); --brand: #FF8A5C;
   --focus-inner: #1E0A3C; --focus-outer: #FFFFFF;
   --ok: #5FD59A; --ok-bg: #123F2A; --ok-ink: #B5F0D2; --warn-bg: #4A3A0A; --warn-ink: #FFE29A; --bad: #F97066; --bad-bg: #3A1613; --bad-ink: #FFD3CD;
   --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 3px 12px rgba(0, 0, 0, .3); --bar: #12071F; --bar-soft: #1E0A3C;
@@ -22,12 +22,12 @@ html.dark {
 }
 body.org {
   --ink: #1E0A3C; --muted: #5E5C74; --page-bg: #F7F7F8; --page-solid: #F7F7F8; --card: #FFFFFF; --head: #F1F2F4; --line: #DFE1E6; --field: #FFFFFF;
-  --accent: #D1410C; --accent-dark: #A8330A; --on-accent: #FFFFFF; --on-accent-hover: #FFFFFF; --accent-link: #A8330A; --accent-soft: #FFE4DB; --soft-ink: #8A2A06; --ring: #D1410C; --brand: #D1410C;
+  --accent: #D1410C; --accent-dark: #A8330A; --on-accent: #FFFFFF; --on-accent-hover: #FFFFFF; --accent-link: #A8330A; --accent-soft: #FFE4DB; --soft-ink: #8A2A06; --ring: var(--ink); --brand: #D1410C;
   --bar: #FFFFFF; --bar-ink: #1E0A3C; --bar-soft: #F1EFF6; --bar-muted: #6F6C85; --link: #A8330A;
 }
 html.dark body.org {
   --ink: #F8F7FA; --muted: #C9C6DA; --page-bg: #190A32; --page-solid: #190A32; --card: #2A1550; --head: #36206A; --line: #46307F; --field: #190A32;
-  --accent: #FF8A6B; --accent-dark: #FFB09B; --on-accent: #2A0A00; --accent-soft: #5A2A3A; --soft-ink: #FFD9CE; --ring: #FF8A6B; --brand: #FF8A6B;
+  --accent: #FF8A6B; --accent-dark: #FFB09B; --on-accent: #2A0A00; --accent-soft: #5A2A3A; --soft-ink: #FFD9CE; --ring: var(--ink); --brand: #FF8A6B;
   --bar: #120626; --bar-ink: #F8F7FA; --bar-soft: #2A1550; --bar-muted: #C9C6DA; --link: #9DB2FF;
 }
 body { background: var(--page-bg); font-family: var(--font); }
